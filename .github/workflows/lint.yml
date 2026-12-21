@@ -5,7 +5,8 @@ name: Auto Linter
 
 on:
   push:
-    paths: "*.py"
+    paths:
+      - "**/*.py"
 
 jobs:
   code-linting:
@@ -14,13 +15,14 @@ jobs:
     steps:
       # this step will automatically clone the code of the current branch into the runner
       - name: Checkout/Clone the code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
+
       # this step will install the linting tool
       - name: Install Linter
         run: pip install ruff
+
       # this step will run the linter
       - name: Check the files for linting
-        run: fuff chek .
-
+        run: ruff check .
    
       
