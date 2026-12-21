@@ -1,0 +1,19 @@
+# What is the gole of your workflow
+# Goal: Whenever someone changes the python code, 
+# the liner will chek if the sytax, format, indentation (Linting) is corrent or not
+name: Auto Linter
+
+on:
+  push: 
+   paths: "*.py"
+
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+  
+    steps:
+     # this step will automatically clone the code of the current branch into the runner
+      - name: Checkout/Clone the code
+        uses: actions/chekout@v7
+   
